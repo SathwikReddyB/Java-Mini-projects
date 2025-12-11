@@ -3,6 +3,7 @@ package ShoppingDiscountSystem;
 import java.util.*;
 
 class Product{
+
     protected String productName;
     protected double price;
     protected int quantity;
@@ -16,14 +17,13 @@ class Product{
     public double getTotalAmount(){
         return price*quantity;
     }
-
+    
     public void displayProduct(){
         System.out.println("Name of the Product:" + productName);
         System.out.println("Price: " + price);
         System.out.println("Quantity: "+ quantity);
     }
 }   
-
 class CustomerPurchase extends Product{
     private String customerType;
     private double finalAmount;
@@ -33,17 +33,15 @@ class CustomerPurchase extends Product{
         super(productName, price, quantity);
         this.customerType = customerType;
         this.totalAmount = price * quantity;
-        // this.finalAmount = finalAmount;
     }
 
+    @Override
     public double getTotalAmount(){
         return totalAmount;
     }
-
-    public void setTotalAmount(){
+    public void setTotalAmount(double totalAmount){
         this.totalAmount = totalAmount;
     }
-
         double regularDiscountAmount(double totalAmount){
             if(totalAmount < 1000){
                 finalAmount = totalAmount * 0.05;
@@ -52,7 +50,7 @@ class CustomerPurchase extends Product{
                 finalAmount = totalAmount *0.10;
             }
             return finalAmount;
-        }
+        }       
 
         double premiumDiscountAmount(double totalAmount){
             if(totalAmount < 1000){
@@ -104,11 +102,9 @@ class CustomerPurchase extends Product{
             return finalAmount;
         }
 }
-
 public class ShoppingDiscountSystem {
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
-        
         while(true){
             System.out.println("Enter customer type:  ");
             String customerType = sc.next();
